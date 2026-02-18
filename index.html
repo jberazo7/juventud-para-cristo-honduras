@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juventud para Cristo Honduras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef2ea;
+        --bg-deep: #dde6d7;
+        --surface: #fbfcf8;
+        --ink: #1f3025;
+        --pine: #2f5d3a;
+        --moss: #6a8756;
+        --river: #2f6f83;
+        --clay: #a76b42;
+        --sand: #d9bd8c;
+        --line: rgba(31, 48, 37, 0.12);
+        --card-shadow: 0 20px 48px rgba(24, 37, 30, 0.14);
+        --radius-lg: 18px;
+        --radius-md: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Outfit", sans-serif;
+        color: var(--ink);
+        line-height: 1.55;
+        --scroll-p: 0;
+        background: radial-gradient(circle at 15% 0%, #f9fbf6 0%, var(--bg) 42%, var(--bg-deep) 100%);
+      }
+
+      .bg-layer {
+        position: fixed;
+        inset: -10%;
+        z-index: -3;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      .bg-glow {
+        background:
+          radial-gradient(circle at 12% 18%, rgba(126, 164, 95, 0.28), transparent 42%),
+          radial-gradient(circle at 84% 14%, rgba(47, 111, 131, 0.24), transparent 44%),
+          radial-gradient(circle at 38% 80%, rgba(167, 107, 66, 0.18), transparent 48%);
+        background-size: 118% 118%;
+        animation: bg-glow-float 26s ease-in-out infinite alternate;
+        transform: translate3d(calc(var(--scroll-p) * 55px), calc(var(--scroll-p) * -90px), 0);
+      }
+
+      .bg-rings {
+        z-index: -2;
+        opacity: 0.3;
+        background-image:
+          radial-gradient(circle at 15% 60%, rgba(47, 93, 58, 0.14) 0 170px, transparent 172px),
+          radial-gradient(circle at 86% 72%, rgba(47, 111, 131, 0.13) 0 220px, transparent 222px),
+          radial-gradient(circle at 52% 48%, rgba(47, 93, 58, 0.1) 0 120px, transparent 122px);
+        background-size: 115% 115%;
+        animation: bg-rings-float 32s ease-in-out infinite alternate;
+        transform: translate3d(calc(var(--scroll-p) * -30px), calc(var(--scroll-p) * 60px), 0);
+      }
+
+      .bg-grid {
+        z-index: -1;
+        opacity: 0.16;
+        background-image:
+          linear-gradient(rgba(47, 93, 58, 0.16) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(47, 93, 58, 0.16) 1px, transparent 1px);
+        background-size: 64px 64px;
+        animation: bg-grid-drift 18s linear infinite;
+        transform:
+          perspective(1000px)
+          rotateX(62deg)
+          translate3d(calc(var(--scroll-p) * 18px), calc(var(--scroll-p) * -70px), 0);
+        transform-origin: center top;
+      }
+
+      @keyframes bg-glow-float {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 8% 6%; }
+      }
+
+      @keyframes bg-rings-float {
+        0% { background-position: 0% 0%; }
+        100% { background-position: -6% 5%; }
+      }
+
+      @keyframes bg-grid-drift {
+        0% { background-position: 0 0, 0 0; }
+        100% { background-position: 64px 0, 0 64px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bg-glow,
+        .bg-rings,
+        .bg-grid {
+          animation: none;
+        }
+      }
+
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 140;
+        height: 3px;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, #7ea45f, #2f6f83);
+        box-shadow: 0 0 12px rgba(47, 111, 131, 0.45);
+      }
+
+      .container {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        background: rgba(238, 242, 234, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 0;
+      }
+
+      .brand {
+        font-family: "Sora", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0;
+        color: var(--pine);
+        line-height: 1.05;
+        min-width: 220px;
+        flex: 0 0 220px;
+      }
+
+      .brand-top,
+      .brand-bottom {
+        display: block;
+        white-space: nowrap;
+      }
+
+      .brand-bottom {
+        margin-top: 0.12rem;
+      }
+
+      nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      nav {
+        position: relative;
+        margin-left: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .nav-toggle {
+        display: none;
+        align-items: center;
+        gap: 0.45rem;
+        border: 1px solid rgba(31, 48, 37, 0.25);
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--ink);
+        font-weight: 700;
+        border-radius: 10px;
+        padding: 0.45rem 0.7rem;
+        cursor: pointer;
+      }
+
+      .nav-toggle-icon {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .nav-toggle-icon span {
+        width: 16px;
+        height: 2px;
+        border-radius: 8px;
+        background: currentColor;
+      }
+
+      .nav-shell {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.4rem;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.35rem;
+        white-space: nowrap;
+        min-width: 0;
+      }
+
+      .nav-overflow {
+        position: relative;
+      }
+
+      .nav-overflow[hidden] {
+        display: none;
+      }
+
+      .nav-overflow-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.94rem;
+        padding: 0.5rem 0.82rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-overflow-caret {
+        font-size: 0.72rem;
+        line-height: 1;
+      }
+
+      .nav-overflow-toggle:hover,
+      .nav-overflow-toggle:focus-visible,
+      .nav-overflow.open .nav-overflow-toggle {
+        background: var(--pine);
+        color: #f6fbf5;
+        transform: translateY(-2px);
+      }
+
+      .nav-overflow-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 120;
+        min-width: 180px;
+        display: none;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding: 0.35rem;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgba(251, 252, 248, 0.98);
+        box-shadow: var(--card-shadow);
+      }
+
+      .nav-overflow.open .nav-overflow-menu {
+        display: flex;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.94rem;
+        padding: 0.5rem 0.82rem;
+        border-radius: 999px;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      nav a:hover,
+      nav a:focus-visible,
+      nav a.active {
+        background: var(--pine);
+        color: #f6fbf5;
+        transform: translateY(-2px);
+      }
+
+      .nav-donate-link {
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.94rem;
+        padding: 0.5rem 0.86rem;
+        border-radius: 999px;
+        border: 2px solid rgba(167, 107, 66, 0.75);
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 0 0 2px rgba(217, 189, 140, 0.34);
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .nav-donate-link:hover,
+      .nav-donate-link:focus-visible,
+      .nav-donate-link.active {
+        background: var(--pine);
+        color: #f6fbf5;
+        box-shadow: 0 0 0 2px rgba(47, 93, 58, 0.35);
+        transform: translateY(-2px);
+      }
+
+      section {
+        scroll-margin-top: 88px;
+        padding: 5.1rem 0;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--sand), #cba875);
+        border: 1px solid rgba(61, 48, 32, 0.15);
+        border-radius: 999px;
+        padding: 0.38rem 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        font-size: 0.86rem;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+        line-height: 1.08;
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.05rem, 6vw, 3.6rem);
+        margin-top: 0.9rem;
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4.6vw, 2.5rem);
+        margin-bottom: 1rem;
+      }
+
+      .lead {
+        font-size: 1.08rem;
+        margin: 1rem 0 1.55rem;
+        max-width: 52ch;
+        color: rgba(31, 48, 37, 0.9);
+      }
+
+      .section-note {
+        max-width: 62ch;
+        margin-bottom: 1.9rem;
+        color: rgba(31, 48, 37, 0.84);
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+      }
+
+      .btn {
+        font: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        font-weight: 700;
+        padding: 0.76rem 1.18rem;
+        border: 2px solid transparent;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn.primary {
+        background: linear-gradient(125deg, var(--pine), var(--river));
+        color: #f3fbf7;
+        box-shadow: var(--card-shadow);
+      }
+
+      .btn.secondary {
+        border-color: var(--pine);
+        color: var(--pine);
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .hero-card {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        background: #fff;
+        transform: translateY(0);
+        transition: transform 0.35s ease;
+      }
+
+      .hero-card img {
+        display: block;
+        width: 100%;
+        height: 430px;
+        object-fit: cover;
+        transform: scale(1.04);
+        transition: transform 0.5s ease;
+      }
+
+      .hero-card:hover img {
+        transform: scale(1.09);
+      }
+
+      .hero-card .tag {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        background: rgba(23, 39, 29, 0.82);
+        color: #edf8f1;
+        padding: 0.5rem 0.8rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.88rem;
+      }
+
+      .our-story {
+        padding-top: 2.2rem;
+      }
+
+      .our-story-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        background: #111724;
+        color: #eaf2ef;
+        border: 1px solid rgba(142, 171, 233, 0.24);
+        box-shadow: 0 24px 64px rgba(12, 16, 28, 0.32);
+        padding: 4.8rem 1.2rem 1.2rem;
+      }
+
+      .our-story-outline {
+        position: absolute;
+        top: 0.45rem;
+        left: 1.2rem;
+        right: 1.2rem;
+        margin: 0;
+        font-size: clamp(3.2rem, 11vw, 8rem);
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(132, 162, 236, 0.55);
+      }
+
+      .our-story-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 1rem;
+        align-items: stretch;
+      }
+
+      .our-story-media img {
+        width: 100%;
+        height: 100%;
+        min-height: 440px;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+
+      .our-story-content {
+        padding: 0.4rem 0.3rem;
+      }
+
+      .our-story-kicker {
+        margin: 0 0 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        color: rgba(211, 224, 255, 0.78);
+        font-weight: 700;
+      }
+
+      .our-story-heading {
+        margin: 0 0 1rem;
+        line-height: 1.16;
+        font-size: clamp(1.7rem, 3.4vw, 2.65rem);
+      }
+
+      .our-story-copy-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .our-story-copy-grid p {
+        margin: 0;
+        color: rgba(229, 239, 255, 0.86);
+      }
+
+      .cards,
+      .program-grid,
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .card,
+      .program,
+      .contact-card {
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--line);
+      }
+
+      .interactive-card {
+        transform-style: preserve-3d;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .interactive-card:hover {
+        border-color: rgba(47, 93, 58, 0.35);
+        box-shadow: 0 24px 52px rgba(24, 37, 30, 0.18);
+      }
+
+      .card {
+        padding: 1.12rem;
+      }
+
+      .card h3 {
+        margin-bottom: 0.45rem;
+        font-size: 1.22rem;
+      }
+
+      .programs {
+        background: linear-gradient(180deg, rgba(47, 93, 58, 0.08), rgba(47, 111, 131, 0.05));
+      }
+
+      .program {
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .program img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.45s ease;
+      }
+
+      .program:hover img {
+        transform: scale(1.06);
+      }
+
+      .program-content {
+        padding: 1rem;
+      }
+
+      .program:focus-visible {
+        outline: 2px solid rgba(47, 111, 131, 0.6);
+        outline-offset: 2px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.75rem;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.25s ease, filter 0.25s ease;
+        filter: saturate(0.9) contrast(1.04);
+        cursor: zoom-in;
+      }
+
+      .gallery-grid img:hover {
+        transform: translateY(-4px) scale(1.03);
+        filter: saturate(1.02) contrast(1.08);
+      }
+
+      .testimony-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .story-card {
+        padding: 1.15rem;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .story-card:focus-visible {
+        outline: 2px solid rgba(47, 111, 131, 0.6);
+        outline-offset: 2px;
+      }
+
+      .story-photo {
+        width: 92px;
+        height: 92px;
+        border-radius: 999px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto 0.8rem;
+        border: 3px solid rgba(47, 93, 58, 0.22);
+      }
+
+      .story-role {
+        margin: 0.2rem 0 0.55rem;
+        font-size: 0.9rem;
+        color: rgba(31, 48, 37, 0.72);
+      }
+
+      .story-preview {
+        margin: 0 0 0.8rem;
+        color: rgba(31, 48, 37, 0.9);
+      }
+
+      .story-card .btn {
+        margin: 0 auto;
+      }
+
+      .testimony-video {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: var(--card-shadow);
+      }
+
+      .testimony-video iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        display: block;
+        border: 0;
+      }
+
+      .testimony-video-link {
+        margin: 0.6rem 0 0;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      .testimony-video-link a {
+        color: var(--river);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .events-wrap {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .events-intro {
+        max-width: 760px;
+      }
+
+      .events-intro h2 {
+        margin-bottom: 0.45rem;
+      }
+
+      .events-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .event {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        align-items: flex-start;
+        border: 1px solid rgba(31, 48, 37, 0.1);
+        border-radius: 14px;
+        padding: 0.9rem 0.95rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(250, 253, 250, 0.82));
+        box-shadow: 0 14px 30px rgba(24, 37, 30, 0.1);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        cursor: pointer;
+      }
+
+      .event:hover {
+        transform: translateY(-3px);
+        border-color: rgba(47, 93, 58, 0.25);
+        box-shadow: 0 18px 36px rgba(24, 37, 30, 0.14);
+      }
+
+      .event-date-box {
+        border: 1px solid rgba(31, 48, 37, 0.14);
+        border-radius: 10px;
+        background: linear-gradient(180deg, #ffffff, #f6fbf8);
+        text-align: center;
+        padding: 0.45rem 0.3rem;
+        min-width: 96px;
+      }
+
+      .event-day {
+        display: block;
+        font-family: "Sora", sans-serif;
+        font-size: 1.15rem;
+        line-height: 1.1;
+        color: var(--river);
+      }
+
+      .event-month {
+        display: block;
+        margin-top: 0.16rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgba(31, 48, 37, 0.72);
+      }
+
+      .event-content h3 {
+        margin-top: 0.05rem;
+      }
+
+      .event-content p {
+        margin: 0.2rem 0 0;
+      }
+
+      .event .date {
+        font-weight: 800;
+        color: var(--river);
+      }
+
+      .event:focus-visible {
+        outline: 2px solid rgba(47, 111, 131, 0.6);
+        outline-offset: 2px;
+      }
+
+      .first-time-wrap {
+        margin-top: 2rem;
+        padding: 0 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .first-time-wrap::before {
+        content: "";
+        width: min(680px, 100%);
+        height: 1px;
+        margin-bottom: 1.15rem;
+        background: linear-gradient(90deg, rgba(31, 48, 37, 0), rgba(31, 48, 37, 0.2), rgba(31, 48, 37, 0));
+      }
+
+      .first-time-card {
+        width: min(760px, 100%);
+        text-align: center;
+        padding: 0.2rem 0 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .first-time-card h3 {
+        margin: 0;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+      }
+
+      .first-time-card p {
+        margin: 0.75rem auto 0;
+        max-width: 760px;
+      }
+
+      .first-time-card .btn {
+        margin-top: 0.7rem;
+        margin-left: auto;
+        margin-right: auto;
+        min-width: 220px;
+      }
+
+      .donate {
+        background: linear-gradient(160deg, rgba(47, 111, 131, 0.08), rgba(47, 93, 58, 0.12));
+      }
+
+      .donate-wrap {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 1rem;
+      }
+
+      .donate-points {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .donate-point {
+        padding: 0.8rem 0 0.8rem 0.95rem;
+        border-left: 3px solid rgba(47, 93, 58, 0.4);
+      }
+
+      .donate-point h3 {
+        margin-bottom: 0.35rem;
+      }
+
+      .donate-point p {
+        margin: 0;
+      }
+
+      .donate-panel {
+        padding: 1.15rem;
+      }
+
+      .donate-amounts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+        margin: 1rem 0 1.1rem;
+      }
+
+      .amount-chip {
+        border: 1px solid rgba(47, 93, 58, 0.25);
+        border-radius: 999px;
+        padding: 0.5rem 0.75rem;
+        font-weight: 700;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.64);
+      }
+
+      .donate-note {
+        margin: 0.8rem 0 0;
+        font-size: 0.9rem;
+        color: rgba(31, 48, 37, 0.75);
+      }
+
+      .paypal-form {
+        margin: 0;
+        display: inline-flex;
+      }
+
+      .paypal-form .btn {
+        min-height: 42px;
+      }
+
+      footer {
+        padding: 1.4rem 0 2rem;
+        font-size: 0.92rem;
+        color: rgba(31, 48, 37, 0.8);
+      }
+
+      .footer-main {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.1rem;
+        row-gap: 40px;
+        margin-bottom: 1rem;
+      }
+
+      .footer-logo-block {
+        flex: 1.2 1 240px;
+        min-width: 0;
+      }
+
+      .footer-col {
+        flex: 1 1 180px;
+      }
+
+      .footer-logo {
+        width: 132px;
+        height: auto;
+        display: block;
+        margin-bottom: 0.7rem;
+        filter: invert(1);
+      }
+
+      .footer-col h3 {
+        margin: 0 0 0.55rem;
+        font-size: 1.15rem;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .footer-links a,
+      .footer-links button {
+        color: var(--river);
+        text-decoration: none;
+        font-weight: 700;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .footer-newsletter {
+        margin: 0.2rem 0 1rem;
+      }
+
+      .newsletter-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+
+      .newsletter-form input[type="email"] {
+        flex: 1 1 230px;
+        min-height: 42px;
+        border-radius: 10px;
+        border: 1px solid rgba(31, 48, 37, 0.25);
+        padding: 0.6rem 0.75rem;
+        font: inherit;
+        background: #fff;
+      }
+
+      .newsletter-form button {
+        min-height: 42px;
+      }
+
+      .newsletter-helper {
+        margin: 0.6rem 0 0;
+        font-size: 0.82rem;
+        color: rgba(31, 48, 37, 0.68);
+      }
+
+      .footer-social {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.45rem;
+        margin: 0.3rem 0 0;
+      }
+
+      .footer-social a {
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 48, 37, 0.2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--pine);
+        background: #fff;
+        transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .footer-social a:hover,
+      .footer-social a:focus-visible {
+        transform: translateY(-2px);
+        background: var(--pine);
+        color: #f3fbf7;
+      }
+
+      .footer-social svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+
+      .footer-copy {
+        margin-top: 0.55rem;
+        padding-top: 0.55rem;
+        text-align: center;
+        border-top: 0;
+      }
+
+      .footer-meta {
+        margin-top: 0.2rem;
+        padding-top: 0.75rem;
+        padding-bottom: 40px;
+        border-top: 0;
+      }
+
+      .footer-meta::before {
+        content: "";
+        display: block;
+        width: min(680px, 100%);
+        height: 1px;
+        margin: 0 auto;
+        background: linear-gradient(90deg, rgba(31, 48, 37, 0), rgba(31, 48, 37, 0.2), rgba(31, 48, 37, 0));
+      }
+
+      .footer-contact-line {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem 1.6rem;
+        align-items: center;
+        margin: 40px 0 0;
+        text-align: center;
+      }
+
+      .footer-contact-line a {
+        color: var(--river);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .story-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: rgba(21, 33, 26, 0.66);
+      }
+
+      .story-modal[hidden] {
+        display: none;
+      }
+
+      .story-modal-panel {
+        width: min(700px, 100%);
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        box-shadow: 0 26px 68px rgba(15, 23, 18, 0.35);
+        padding: 1.2rem 1.2rem 1.3rem;
+        position: relative;
+      }
+
+      .story-modal-close {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 2rem;
+        height: 2rem;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(31, 48, 37, 0.08);
+        color: var(--ink);
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .story-modal-head {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-bottom: 0.9rem;
+        padding-right: 2.2rem;
+      }
+
+      .story-modal-head img {
+        width: 62px;
+        height: 62px;
+        border-radius: 999px;
+        object-fit: cover;
+      }
+
+      .story-modal-name {
+        font-family: "Sora", sans-serif;
+        font-size: 1.05rem;
+        margin: 0;
+      }
+
+      .story-modal-role {
+        margin: 0.2rem 0 0;
+        color: rgba(31, 48, 37, 0.72);
+        font-size: 0.9rem;
+      }
+
+      .story-modal-body {
+        margin: 0;
+      }
+
+      .event-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 125;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: rgba(14, 23, 18, 0.7);
+      }
+
+      .event-modal[hidden] {
+        display: none;
+      }
+
+      .event-modal-panel {
+        width: min(760px, 100%);
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        box-shadow: 0 28px 70px rgba(15, 23, 18, 0.34);
+        padding: 1rem;
+        position: relative;
+      }
+
+      .event-modal-close {
+        position: absolute;
+        top: 0.7rem;
+        right: 0.7rem;
+        width: 2rem;
+        height: 2rem;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(31, 48, 37, 0.08);
+        color: var(--ink);
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .event-modal-image {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin: 0.5rem 0 0.75rem;
+      }
+
+      .event-modal-date {
+        margin: 0 0 0.25rem;
+        color: var(--river);
+        font-weight: 800;
+      }
+
+      .event-modal-title {
+        margin: 0;
+      }
+
+      .event-modal-body {
+        margin: 0.75rem 0 0;
+      }
+
+      .program-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 127;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: rgba(14, 23, 18, 0.7);
+      }
+
+      .program-modal[hidden] {
+        display: none;
+      }
+
+      .program-modal-panel {
+        width: min(760px, 100%);
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        box-shadow: 0 28px 70px rgba(15, 23, 18, 0.34);
+        padding: 1rem;
+        position: relative;
+      }
+
+      .program-modal-close {
+        position: absolute;
+        top: 0.7rem;
+        right: 0.7rem;
+        width: 2rem;
+        height: 2rem;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(31, 48, 37, 0.08);
+        color: var(--ink);
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .program-modal-image {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin: 0.5rem 0 0.75rem;
+      }
+
+      .program-modal-title {
+        margin: 0;
+      }
+
+      .program-modal-body {
+        margin: 0.75rem 0 0;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 130;
+        display: grid;
+        place-items: center;
+        background: rgba(10, 17, 13, 0.78);
+        padding: 1rem;
+      }
+
+      .lightbox[hidden] {
+        display: none;
+      }
+
+      .lightbox-panel {
+        width: min(980px, 100%);
+        max-height: 92vh;
+        background: rgba(23, 35, 27, 0.92);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 0.7rem 0.7rem 0.9rem;
+        position: relative;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.55rem;
+        width: 2rem;
+        height: 2rem;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #f8fff8;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 2.2rem;
+        height: 2.2rem;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        color: #f8fff8;
+        font-size: 1.45rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .lightbox-prev {
+        left: 0.65rem;
+      }
+
+      .lightbox-next {
+        right: 0.65rem;
+      }
+
+      .lightbox-image {
+        width: 100%;
+        max-height: 75vh;
+        object-fit: contain;
+        border-radius: 12px;
+        display: block;
+      }
+
+      .lightbox-caption {
+        margin: 0.55rem 0 0;
+        color: #dfebdf;
+        text-align: center;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .our-story-grid,
+        .events-wrap,
+        .donate-wrap,
+        .cards,
+        .program-grid,
+        .testimony-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .our-story-copy-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .our-story-media img {
+          min-height: 320px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .events-list {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-card img {
+          height: 360px;
+        }
+      }
+
+      @media (min-width: 981px) and (max-width: 1200px) {
+        .events-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav-wrap {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.55rem;
+        }
+
+        .brand {
+          min-width: 0;
+          flex: 0 0 auto;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .nav-shell {
+          display: none;
+          width: 100%;
+        }
+
+        nav.open .nav-shell {
+          display: block;
+        }
+
+        .nav-list {
+          flex-direction: column;
+          gap: 0.18rem;
+          width: 100%;
+        }
+
+        .nav-list li {
+          width: 100%;
+        }
+
+        .nav-overflow {
+          display: none !important;
+        }
+
+        nav a {
+          display: block;
+          font-size: 0.86rem;
+          padding: 0.44rem 0.66rem;
+        }
+
+        .nav-donate-link {
+          display: block;
+          width: 100%;
+          text-align: center;
+          font-size: 0.86rem;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="bg-layer bg-glow" aria-hidden="true"></div>
+    <div class="bg-layer bg-rings" aria-hidden="true"></div>
+    <div class="bg-layer bg-grid" aria-hidden="true"></div>
+
+    <header>
+      <div class="container nav-wrap">
+        <p class="brand"><span class="brand-top">Juventud para Cristo</span><span class="brand-bottom">Honduras</span></p>
+        <nav aria-label="Main navigation">
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-shell">
+            <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Menu</span>
+          </button>
+          <div class="nav-shell" id="nav-shell">
+            <ul class="nav-list" id="nav-list">
+            <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#mision">Misión</a></li>
+              <li><a href="#historia">Nuestra Historia</a></li>
+              <li><a href="#programas">Programas</a></li>
+              <li><a href="#galeria">Galería</a></li>
+              <li><a href="#testimonios">Testimonios</a></li>
+              <li><a href="#eventos">Eventos</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-overflow" id="nav-overflow" hidden>
+              <button class="nav-overflow-toggle" id="nav-overflow-toggle" type="button" aria-expanded="false">
+                Mas <span class="nav-overflow-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="nav-overflow-menu" id="nav-overflow-menu"></ul>
+            </div>
+            <a class="nav-donate-link" id="nav-donate-link" href="#donar">Donar</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container hero-grid reveal">
+          <div>
+            <span class="eyebrow">Fe, amistad y aventura</span>
+            <h1>Inspirando a la juventud con propósito y alegría</h1>
+            <p class="lead">
+              Juventud para Cristo Honduras conecta a jóvenes con campamentos, deportes,
+              adoración y liderazgo para transformar comunidades con esperanza en Jesús.
+            </p>
+            <div class="btn-row">
+              <a class="btn primary" href="#programas">Explorar programas</a>
+              <a class="btn secondary" href="#contacto">Únete hoy</a>
+            </div>
+          </div>
+          <article class="hero-card" data-parallax="0.08">
+            <img
+              src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80"
+              alt="Youth camp team smiling outdoors"
+            />
+            <span class="tag">Campamentos y comunidad</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="mision">
+        <div class="container reveal">
+          <h2>Nuestra misión</h2>
+          <p class="section-note">
+            Formar una generación apasionada por Cristo, comprometida con el servicio y lista para
+            vivir su fe en cada espacio: escuela, familia, iglesia y ciudad.
+          </p>
+          <div class="cards">
+            <article class="card interactive-card">
+              <h3>Discipulado</h3>
+              <p>Grupos juveniles dinámicos donde la Biblia se vive con conversaciones reales y prácticas.</p>
+            </article>
+            <article class="card interactive-card">
+              <h3>Acción social</h3>
+              <p>Jornadas de impacto comunitario para servir en barrios, escuelas y espacios vulnerables.</p>
+            </article>
+            <article class="card interactive-card">
+              <h3>Liderazgo</h3>
+              <p>Entrenamiento para jóvenes líderes que desean guiar con carácter, pasión y propósito.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="our-story" id="historia">
+        <div class="container reveal">
+          <article class="our-story-panel">
+            <p class="our-story-outline">Nuestra Historia</p>
+            <div class="our-story-grid">
+              <figure class="our-story-media">
+                <img
+                  src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80"
+                  alt="Jóvenes sirviendo y compartiendo en comunidad"
+                />
+              </figure>
+              <div class="our-story-content">
+                <p class="our-story-kicker">Our Story</p>
+                <h2 class="our-story-heading">
+                  Somos un movimiento juvenil en Honduras, unido para conocer a Jesús
+                  y hacerlo conocido en cada ciudad.
+                </h2>
+                <div class="our-story-copy-grid">
+                  <p>
+                    Juventud para Cristo Honduras nació con una visión simple: acompañar a
+                    adolescentes y jóvenes en un camino real de fe, amistad y propósito.
+                    Comenzamos con pequeños encuentros locales y hoy servimos a múltiples
+                    comunidades por medio de campamentos, deportes y discipulado.
+                  </p>
+                  <p>
+                    Seguimos creciendo con voluntarios, iglesias y familias que creen en la
+                    próxima generación. Nuestra historia no se trata de eventos aislados,
+                    sino de vidas transformadas que ahora también lideran, sirven y llevan
+                    esperanza a otros.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="programs" id="programas">
+        <div class="container reveal">
+          <h2>Programas que encienden vidas</h2>
+          <p class="section-note">
+            Actividades diseñadas para crecer en fe mientras se vive una experiencia llena de energía,
+            deporte y creatividad.
+          </p>
+          <div class="program-grid">
+            <article
+              class="program interactive-card"
+              role="button"
+              tabindex="0"
+              data-program-title="Deporte y amistad"
+              data-program-photo="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80"
+              data-program-details="Creamos espacios seguros donde los jóvenes desarrollan disciplina, trabajo en equipo y liderazgo por medio de torneos, retos colaborativos y mentoría espiritual antes y después de cada jornada."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80"
+                alt="Young people playing team sports"
+              />
+              <div class="program-content">
+                <h3>Deporte y amistad</h3>
+                <p>Torneos, dinámicas grupales y retos que fortalecen equipo, disciplina y compañerismo.</p>
+              </div>
+            </article>
+            <article
+              class="program interactive-card"
+              role="button"
+              tabindex="0"
+              data-program-title="Aventura extrema"
+              data-program-photo="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=1200&q=80"
+              data-program-details="Nuestros campamentos de aventura incluyen zipline, caminatas y desafíos prácticos que ayudan a vencer temores, fortalecer la confianza y crecer en resiliencia con acompañamiento de líderes capacitados."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=900&q=80"
+                alt="Youth ziplining at an outdoor camp"
+              />
+              <div class="program-content">
+                <h3>Aventura extrema</h3>
+                <p>Campamentos con zipline, caminatas y juegos para vencer miedos y crecer con valentía.</p>
+              </div>
+            </article>
+            <article
+              class="program interactive-card"
+              role="button"
+              tabindex="0"
+              data-program-title="Noches de adoración"
+              data-program-photo="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=80"
+              data-program-details="Reunimos a la juventud en noches de adoración con música en vivo, oración y enseñanza práctica. Son espacios para restaurar corazones, fortalecer identidad en Cristo y activar dones para servir."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80"
+                alt="Worship concert with lights and young people"
+              />
+              <div class="program-content">
+                <h3>Noches de adoración</h3>
+                <p>Conciertos y tiempos de oración con música en vivo para celebrar juntos la presencia de Dios.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="galeria">
+        <div class="container reveal">
+          <h2>Galería de momentos</h2>
+          <p class="section-note">Imágenes de referencia para futuras actividades juveniles y campamentos.</p>
+          <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Youth camp group photo" />
+            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80" alt="Students celebrating at outdoor event" />
+            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=900&q=80" alt="Youth playing soccer" />
+            <img src="https://images.unsplash.com/photo-1464375117522-1311dd7d0cd2?auto=format&fit=crop&w=900&q=80" alt="Friends cheering at a concert" />
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80" alt="Outdoor sports with teenagers" />
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80" alt="Worship music lights" />
+            <img src="https://images.unsplash.com/photo-1522706604291-210a56c3b376?auto=format&fit=crop&w=900&q=80" alt="Campfire youth gathering" />
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Young volunteers smiling" />
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonios">
+        <div class="container reveal">
+          <h2>Testimonios de transformación</h2>
+          <p class="section-note">
+            Historias reales de jóvenes que encontraron propósito, comunidad y una fe más firme.
+          </p>
+          <div class="testimony-grid">
+            <article
+              class="card story-card story-card-trigger interactive-card"
+              role="button"
+              tabindex="0"
+              data-name="Daniela, 17"
+              data-role="Participante de campamentos"
+              data-photo="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=420&q=80"
+              data-story="Al inicio me costaba hablar y sentía que nadie me entendía. En el campamento me integraron desde el primer día con deportes, tiempos de oración y conversaciones honestas. Descubrí que Dios me llamó con propósito, y ahora sirvo como líder auxiliar para ayudar a otras chicas que también llegan con miedo."
+            >
+              <img class="story-photo" src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=420&q=80" alt="Portrait of Daniela" />
+              <h3>Daniela, 17</h3>
+              <p class="story-role">Participante de campamentos</p>
+              <p class="story-preview">“Llegué tímida y con dudas, pero encontré amistades y una nueva confianza...”</p>
+              <span class="btn secondary">Leer historia completa</span>
+            </article>
+            <article
+              class="card story-card story-card-trigger interactive-card"
+              role="button"
+              tabindex="0"
+              data-name="Samuel, 19"
+              data-role="Voluntario en deportes"
+              data-photo="https://images.unsplash.com/photo-1542204625-de293a48f5ba?auto=format&fit=crop&w=420&q=80"
+              data-story="Me encantaba competir, pero no veía cómo eso podía impactar vidas. En Juventud para Cristo aprendí a liderar equipos con respeto y fe. Hoy organizo torneos en mi comunidad y antes de cada partido compartimos un mensaje breve. Varios amigos comenzaron a congregarse y su actitud cambió dentro y fuera de la cancha."
+            >
+              <img class="story-photo" src="https://images.unsplash.com/photo-1542204625-de293a48f5ba?auto=format&fit=crop&w=420&q=80" alt="Portrait of Samuel" />
+              <h3>Samuel, 19</h3>
+              <p class="story-role">Voluntario en deportes</p>
+              <p class="story-preview">“Pasé de solo jugar fútbol a usar el deporte para compartir esperanza...”</p>
+              <span class="btn secondary">Leer historia completa</span>
+            </article>
+            <article
+              class="card story-card story-card-trigger interactive-card"
+              role="button"
+              tabindex="0"
+              data-name="Andrea, 18"
+              data-role="Equipo de adoración"
+              data-photo="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=420&q=80"
+              data-story="Antes cantaba por nervios y presión. En las noches de adoración entendí que Dios mira el corazón, no la perfección. Con acompañamiento y discipulado recuperé mi seguridad y ahora también guío devocionales con otros jóvenes músicos. Aprendí que adorar juntos sana y une a toda la comunidad."
+            >
+              <img class="story-photo" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=420&q=80" alt="Portrait of Andrea" />
+              <h3>Andrea, 18</h3>
+              <p class="story-role">Equipo de adoración</p>
+              <p class="story-preview">“La música dejó de ser solo talento y se convirtió en una forma de servir...”</p>
+              <span class="btn secondary">Leer historia completa</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="video-testimonio">
+        <div class="container reveal">
+          <div class="testimony-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/ZDK4nQTP1oc?rel=0&modestbranding=1"
+              title="Testimonio en video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+            <p class="testimony-video-link">
+              Si no carga aquí, míralo en
+              <a href="https://www.youtube.com/watch?v=ZDK4nQTP1oc" target="_blank" rel="noopener noreferrer">YouTube</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="eventos">
+        <div class="container events-wrap reveal">
+          <div class="events-intro">
+            <h2>Próximos eventos</h2>
+            <p class="section-note">Cada evento es una oportunidad para conocer nuevos amigos y crecer espiritualmente.</p>
+          </div>
+          <div class="events-list">
+            <article
+              class="event event-card-trigger"
+              role="button"
+              tabindex="0"
+              data-event-date="15 Marzo"
+              data-event-title="Campamento Vive sin miedo"
+              data-event-photo="https://images.unsplash.com/photo-1522706604291-210a56c3b376?auto=format&fit=crop&w=1200&q=80"
+              data-event-details="Un fin de semana con zipline, fogata, deportes y talleres bíblicos por edades. Incluye transporte desde puntos clave, materiales y acompañamiento de líderes entrenados."
+            >
+              <p class="event-date-box"><span class="event-day">15</span><span class="event-month">Marzo</span></p>
+              <div class="event-content">
+                <h3>Campamento "Vive sin miedo"</h3>
+                <p>Un fin de semana de zipline, deportes, fogata y talleres bíblicos.</p>
+              </div>
+            </article>
+            <article
+              class="event event-card-trigger"
+              role="button"
+              tabindex="0"
+              data-event-date="05 Abril"
+              data-event-title="Concierto juvenil Luz en la ciudad"
+              data-event-photo="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80"
+              data-event-details="Una noche de adoración en vivo con testimonios, oración y espacios de conexión para grupos juveniles. Habrá registro abierto para voluntariado y seguimiento."
+            >
+              <p class="event-date-box"><span class="event-day">05</span><span class="event-month">Abril</span></p>
+              <div class="event-content">
+                <h3>Concierto juvenil "Luz en la ciudad"</h3>
+                <p>Música en vivo, adoración y testimonios de transformación.</p>
+              </div>
+            </article>
+            <article
+              class="event event-card-trigger"
+              role="button"
+              tabindex="0"
+              data-event-date="20 Abril"
+              data-event-title="Copa JPC Honduras"
+              data-event-photo="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=80"
+              data-event-details="Torneo interiglesias con fútbol y dinámicas por equipos. Tendremos momentos devocionales, servicio comunitario y premiación para destacar juego limpio y liderazgo."
+            >
+              <p class="event-date-box"><span class="event-day">20</span><span class="event-month">Abril</span></p>
+              <div class="event-content">
+                <h3>Copa JPC Honduras</h3>
+                <p>Torneo deportivo interiglesias con actividades para toda la familia.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="first-time-wrap reveal">
+          <aside class="first-time-card">
+            <h3>¿Primera vez con nosotros?</h3>
+            <p>
+              Te ayudamos a encontrar el programa ideal según tu edad y tus intereses. Nuestro equipo
+              te acompañará paso a paso.
+            </p>
+            <a class="btn primary" href="#contacto">Quiero participar</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="donate" id="donar">
+        <div class="container donate-wrap reveal">
+          <div>
+            <h2>Apoya esta misión</h2>
+            <p class="section-note">
+              Tu donación ayuda a cubrir becas para campamentos, materiales de discipulado,
+              transporte para brigadas y formación de nuevos líderes juveniles.
+            </p>
+            <ul class="donate-points">
+              <li class="donate-point">
+                <h3>Becas juveniles</h3>
+                <p>Haz posible que más jóvenes participen en retiros y campamentos transformadores.</p>
+              </li>
+              <li class="donate-point">
+                <h3>Proyectos comunitarios</h3>
+                <p>Apoya jornadas de servicio, deportes, y actividades de impacto en barrios.</p>
+              </li>
+              <li class="donate-point">
+                <h3>Formación de líderes</h3>
+                <p>Invierte en mentorías, materiales y entrenamiento para la próxima generación.</p>
+              </li>
+            </ul>
+          </div>
+          <aside class="card donate-panel interactive-card">
+            <h3>Contribución sugerida</h3>
+            <div class="donate-amounts">
+              <p class="amount-chip">$15</p>
+              <p class="amount-chip">$30</p>
+              <p class="amount-chip">$60</p>
+              <p class="amount-chip">$100+</p>
+            </div>
+            <div class="btn-row">
+              <form class="paypal-form" action="https://www.paypal.com/donate" method="post" target="_blank">
+                <input type="hidden" name="business" value="donaciones@jpc-honduras.org" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <button class="btn primary" type="submit">Donar con PayPal</button>
+              </form>
+              <a class="btn secondary" href="mailto:donaciones@jpc-honduras.org">Donación mensual</a>
+            </div>
+            <p class="donate-note">
+              Para alianzas o donaciones institucionales: donaciones@jpc-honduras.org
+            </p>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="story-modal" id="story-modal" hidden>
+      <div class="story-modal-panel" role="dialog" aria-modal="true" aria-labelledby="story-modal-name">
+        <button class="story-modal-close" id="story-modal-close" type="button" aria-label="Cerrar historia">×</button>
+        <div class="story-modal-head">
+          <img id="story-modal-photo" src="" alt="" />
+          <div>
+            <p class="story-modal-name" id="story-modal-name"></p>
+            <p class="story-modal-role" id="story-modal-role"></p>
+          </div>
+        </div>
+        <p class="story-modal-body" id="story-modal-body"></p>
+      </div>
+    </div>
+
+    <div class="event-modal" id="event-modal" hidden>
+      <div class="event-modal-panel" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+        <button class="event-modal-close" id="event-modal-close" type="button" aria-label="Cerrar evento">×</button>
+        <p class="event-modal-date" id="event-modal-date"></p>
+        <h3 class="event-modal-title" id="event-modal-title"></h3>
+        <img class="event-modal-image" id="event-modal-image" src="" alt="" />
+        <p class="event-modal-body" id="event-modal-body"></p>
+      </div>
+    </div>
+
+    <div class="program-modal" id="program-modal" hidden>
+      <div class="program-modal-panel" role="dialog" aria-modal="true" aria-labelledby="program-modal-title">
+        <button class="program-modal-close" id="program-modal-close" type="button" aria-label="Cerrar programa">×</button>
+        <h3 class="program-modal-title" id="program-modal-title"></h3>
+        <img class="program-modal-image" id="program-modal-image" src="" alt="" />
+        <p class="program-modal-body" id="program-modal-body"></p>
+      </div>
+    </div>
+
+    <div class="lightbox" id="gallery-lightbox" hidden>
+      <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Imagen ampliada de galería">
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Imagen anterior">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Imagen siguiente">›</button>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar imagen">×</button>
+        <img class="lightbox-image" id="lightbox-image" src="" alt="" />
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <footer id="contacto">
+      <div class="container">
+        <div class="footer-main">
+          <section class="footer-logo-block">
+            <img
+              class="footer-logo"
+              src="logo-jpc-honduras.png"
+              alt="Juventud para Cristo Honduras logo"
+              loading="lazy"
+            />
+            <h3 style="margin:0;">Juventud para Cristo Honduras</h3>
+          </section>
+
+          <section class="footer-col">
+            <h3>Connect</h3>
+            <ul class="footer-links">
+              <li><a href="#mision">Misión</a></li>
+              <li><a href="#historia">Nuestra Historia</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-col">
+            <h3>Get Involved</h3>
+            <ul class="footer-links">
+              <li><a href="#donar">Donar</a></li>
+              <li><a href="#programas">Programas</a></li>
+              <li><a href="#eventos">Eventos</a></li>
+            </ul>
+          </section>
+
+          <section class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="footer-social" aria-label="Social media">
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zm8.9 2.1a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.7-1.6h1.6V4.8c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.4-4.1 4.2V11H8v3h2.3v8h3.2z"/></svg>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2c-1.8-.5-7.6-.5-7.6-.5s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2C2 9 2 12 2 12s0 3 .4 4.8a2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2c.4-1.8.4-4.8.4-4.8s0-3-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
+              </a>
+            </div>
+          </section>
+
+          <section class="footer-col">
+            <h3>Suscríbete</h3>
+            <form
+              class="newsletter-form"
+              action="https://YOUR_DC.list-manage.com/subscribe/post?u=YOUR_U&id=YOUR_ID"
+              method="post"
+              target="_blank"
+              novalidate
+            >
+              <label for="mce-EMAIL" class="sr-only" style="position:absolute;left:-5000px;">Correo electrónico</label>
+              <input type="email" name="EMAIL" id="mce-EMAIL" placeholder="tuemail@ejemplo.com" required />
+              <div style="position: absolute; left: -5000px;" aria-hidden="true">
+                <input type="text" name="b_YOUR_U_YOUR_ID" tabindex="-1" value="" />
+              </div>
+              <button class="btn primary" type="submit">Suscribirme</button>
+            </form>
+          </section>
+        </div>
+
+        <div class="footer-meta">
+          <p class="footer-contact-line">
+            <span>Phone: <a href="tel:+50422223333">+504 2222-3333</a></span>
+            <span>Email: <a href="mailto:hola@jpc-honduras.org">hola@jpc-honduras.org</a></span>
+            <span>Address: Tegucigalpa, Honduras</span>
+          </p>
+          <div class="footer-copy">© 2026 Juventud para Cristo Honduras. Todos los derechos reservados.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+      const nav = document.querySelector("header nav");
+      const navShell = document.getElementById("nav-shell");
+      const navList = document.getElementById("nav-list");
+      const navToggle = document.getElementById("nav-toggle");
+      const navOverflow = document.getElementById("nav-overflow");
+      const navOverflowToggle = document.getElementById("nav-overflow-toggle");
+      const navOverflowMenu = document.getElementById("nav-overflow-menu");
+      const navDonateLink = document.getElementById("nav-donate-link");
+      const baseNavItems = [...navList.children];
+
+      const setOverflowOpen = (open) => {
+        navOverflow.classList.toggle("open", open);
+        navOverflowToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+
+      const resetNavItems = () => {
+        baseNavItems.forEach((item) => navList.appendChild(item));
+        navOverflow.hidden = true;
+        setOverflowOpen(false);
+      };
+
+      const updateNavOverflow = () => {
+        resetNavItems();
+
+        if (window.innerWidth <= 640) {
+          return;
+        }
+
+        const shellWidth = navShell.clientWidth;
+        if (shellWidth <= 0) {
+          return;
+        }
+
+        navOverflow.hidden = false;
+        const reserved = navOverflow.offsetWidth + navDonateLink.offsetWidth + 12;
+
+        while (navList.children.length > 1 && navList.scrollWidth > shellWidth - reserved) {
+          navOverflowMenu.prepend(navList.lastElementChild);
+        }
+
+        if (!navOverflowMenu.children.length) {
+          navOverflow.hidden = true;
+        }
+      };
+
+      navToggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      navOverflowToggle.addEventListener("click", () => {
+        setOverflowOpen(!navOverflow.classList.contains("open"));
+      });
+
+      window.addEventListener("resize", updateNavOverflow);
+      window.addEventListener("load", updateNavOverflow);
+      document.addEventListener("click", (event) => {
+        if (!nav.contains(event.target)) {
+          nav.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+          setOverflowOpen(false);
+        }
+      });
+
+      updateNavOverflow();
+
+      const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+      const sectionById = new Map(
+        navLinks
+          .map((link) => {
+            const section = document.querySelector(link.getAttribute("href"));
+            return section ? [section.id, link] : null;
+          })
+          .filter(Boolean)
+      );
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              return;
+            }
+            navLinks.forEach((link) => link.classList.remove("active"));
+            const link = sectionById.get(entry.target.id);
+            if (link) {
+              link.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+
+      sectionById.forEach((_, id) => {
+        const section = document.getElementById(id);
+        if (section) {
+          navObserver.observe(section);
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          nav.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+          setOverflowOpen(false);
+        });
+      });
+
+      const parallaxNodes = [...document.querySelectorAll("[data-parallax]")];
+      const scrollProgress = document.getElementById("scroll-progress");
+      const updateParallax = () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+        parallaxNodes.forEach((node) => {
+          const speed = Number(node.dataset.parallax || 0);
+          node.style.transform = `translateY(${scrollY * speed * -0.15}px)`;
+        });
+
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0;
+        scrollProgress.style.transform = `scaleX(${progress})`;
+        document.body.style.setProperty("--scroll-p", progress.toFixed(4));
+      };
+
+      updateParallax();
+      window.addEventListener("scroll", updateParallax, { passive: true });
+
+      const interactiveCards = document.querySelectorAll(".interactive-card");
+      interactiveCards.forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
+          if (window.innerWidth < 900) {
+            return;
+          }
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 7;
+          const rotateX = ((y / rect.height) - 0.5) * -7;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        });
+      });
+
+      const storyModal = document.getElementById("story-modal");
+      const storyModalClose = document.getElementById("story-modal-close");
+      const storyModalPhoto = document.getElementById("story-modal-photo");
+      const storyModalName = document.getElementById("story-modal-name");
+      const storyModalRole = document.getElementById("story-modal-role");
+      const storyModalBody = document.getElementById("story-modal-body");
+      const storyTriggers = document.querySelectorAll(".story-card-trigger");
+      let activeTrigger = null;
+      const eventModal = document.getElementById("event-modal");
+      const eventModalClose = document.getElementById("event-modal-close");
+      const eventModalDate = document.getElementById("event-modal-date");
+      const eventModalTitle = document.getElementById("event-modal-title");
+      const eventModalImage = document.getElementById("event-modal-image");
+      const eventModalBody = document.getElementById("event-modal-body");
+      const eventTriggers = document.querySelectorAll(".event-card-trigger");
+      let activeEventTrigger = null;
+      const programModal = document.getElementById("program-modal");
+      const programModalClose = document.getElementById("program-modal-close");
+      const programModalTitle = document.getElementById("program-modal-title");
+      const programModalImage = document.getElementById("program-modal-image");
+      const programModalBody = document.getElementById("program-modal-body");
+      const programTriggers = document.querySelectorAll(".program-grid .program");
+      let activeProgramTrigger = null;
+      const galleryImages = document.querySelectorAll(".gallery-grid img");
+      const galleryLightbox = document.getElementById("gallery-lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxClose = document.getElementById("lightbox-close");
+      const lightboxPrev = document.getElementById("lightbox-prev");
+      const lightboxNext = document.getElementById("lightbox-next");
+      let activeGalleryImage = null;
+      let activeGalleryIndex = 0;
+
+      const syncBodyLock = () => {
+        const anyModalOpen = !storyModal.hidden || !eventModal.hidden || !programModal.hidden || !galleryLightbox.hidden;
+        document.body.classList.toggle("modal-open", anyModalOpen);
+      };
+
+      const closeStoryModal = () => {
+        storyModal.hidden = true;
+        syncBodyLock();
+        if (activeTrigger) {
+          activeTrigger.focus();
+        }
+      };
+
+      storyTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          activeTrigger = trigger;
+          storyModalPhoto.src = trigger.dataset.photo;
+          storyModalPhoto.alt = `Portrait of ${trigger.dataset.name}`;
+          storyModalName.textContent = trigger.dataset.name;
+          storyModalRole.textContent = trigger.dataset.role;
+          storyModalBody.textContent = trigger.dataset.story;
+          storyModal.hidden = false;
+          syncBodyLock();
+          storyModalClose.focus();
+        });
+
+        trigger.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            trigger.click();
+          }
+        });
+      });
+
+      storyModalClose.addEventListener("click", closeStoryModal);
+      storyModal.addEventListener("click", (event) => {
+        if (event.target === storyModal) {
+          closeStoryModal();
+        }
+      });
+
+      const closeEventModal = () => {
+        eventModal.hidden = true;
+        syncBodyLock();
+        if (activeEventTrigger) {
+          activeEventTrigger.focus();
+        }
+      };
+
+      eventTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          activeEventTrigger = trigger;
+          eventModalDate.textContent = trigger.dataset.eventDate;
+          eventModalTitle.textContent = trigger.dataset.eventTitle;
+          eventModalImage.src = trigger.dataset.eventPhoto;
+          eventModalImage.alt = trigger.dataset.eventTitle;
+          eventModalBody.textContent = trigger.dataset.eventDetails;
+          eventModal.hidden = false;
+          syncBodyLock();
+          eventModalClose.focus();
+        });
+
+        trigger.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            trigger.click();
+          }
+        });
+      });
+
+      eventModalClose.addEventListener("click", closeEventModal);
+      eventModal.addEventListener("click", (event) => {
+        if (event.target === eventModal) {
+          closeEventModal();
+        }
+      });
+
+      const closeProgramModal = () => {
+        programModal.hidden = true;
+        syncBodyLock();
+        if (activeProgramTrigger) {
+          activeProgramTrigger.focus();
+        }
+      };
+
+      programTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          activeProgramTrigger = trigger;
+          programModalTitle.textContent = trigger.dataset.programTitle;
+          programModalImage.src = trigger.dataset.programPhoto;
+          programModalImage.alt = trigger.dataset.programTitle;
+          programModalBody.textContent = trigger.dataset.programDetails;
+          programModal.hidden = false;
+          syncBodyLock();
+          programModalClose.focus();
+        });
+
+        trigger.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            trigger.click();
+          }
+        });
+      });
+
+      programModalClose.addEventListener("click", closeProgramModal);
+      programModal.addEventListener("click", (event) => {
+        if (event.target === programModal) {
+          closeProgramModal();
+        }
+      });
+
+      const openLightboxAt = (index) => {
+        const total = galleryImages.length;
+        if (!total) {
+          return;
+        }
+
+        activeGalleryIndex = (index + total) % total;
+        const img = galleryImages[activeGalleryIndex];
+        activeGalleryImage = img;
+        const fullSrc = img.src.replace(/w=\\d+/i, "w=1800");
+        lightboxImage.src = fullSrc;
+        lightboxImage.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        galleryLightbox.hidden = false;
+        syncBodyLock();
+        lightboxClose.focus();
+      };
+
+      const openLightbox = (img) => {
+        const index = Array.from(galleryImages).indexOf(img);
+        openLightboxAt(index >= 0 ? index : 0);
+      };
+
+      const showPreviousImage = () => openLightboxAt(activeGalleryIndex - 1);
+      const showNextImage = () => openLightboxAt(activeGalleryIndex + 1);
+
+      const closeLightbox = () => {
+        galleryLightbox.hidden = true;
+        syncBodyLock();
+        if (activeGalleryImage) {
+          activeGalleryImage.focus();
+        }
+      };
+
+      galleryImages.forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", `Abrir imagen: ${img.alt}`);
+
+        img.addEventListener("click", () => openLightbox(img));
+        img.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(img);
+          }
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", showPreviousImage);
+      lightboxNext.addEventListener("click", showNextImage);
+      galleryLightbox.addEventListener("click", (event) => {
+        if (event.target === galleryLightbox) {
+          closeLightbox();
+        }
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !storyModal.hidden) {
+          closeStoryModal();
+        }
+        if (event.key === "Escape" && !eventModal.hidden) {
+          closeEventModal();
+        }
+        if (event.key === "Escape" && !programModal.hidden) {
+          closeProgramModal();
+        }
+        if (event.key === "Escape" && !galleryLightbox.hidden) {
+          closeLightbox();
+        }
+        if (event.key === "ArrowLeft" && !galleryLightbox.hidden) {
+          showPreviousImage();
+        }
+        if (event.key === "ArrowRight" && !galleryLightbox.hidden) {
+          showNextImage();
+        }
+      });
+    </script>
+  </body>
+</html>
